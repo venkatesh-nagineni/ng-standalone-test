@@ -1,16 +1,6 @@
-import { Component, importProvidersFrom } from "@angular/core";
-import { BrowserModule, bootstrapApplication } from "@angular/platform-browser";
-import { CommonModule } from "@angular/common";
-import { ListComponent } from "./app/list/list.component";
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { App } from './app/app';
 
-@Component({
-  selector: "my-app",
-  standalone: true,
-  imports: [CommonModule, ListComponent],
-  template: ` <app-list></app-list> `,
-})
-export class App {}
-
-bootstrapApplication(App, {
-  providers: [importProvidersFrom(BrowserModule)],
-}).catch((err) => console.error(err));
+bootstrapApplication(App, appConfig)
+  .catch((err) => console.error(err));
